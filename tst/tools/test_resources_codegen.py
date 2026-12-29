@@ -102,6 +102,13 @@ def create(
             == expected_output
         )
 
+    def test_create_without_describe_accepts_session_and_region(self):
+        method = self.resource_generator.generate_create_method(
+            "HubContentReference", needs_defaults_decorator=False
+        )
+        assert "session: Optional[Session] = None," in method
+        assert "region: Optional[str] = None," in method
+
     def test_generate_import_method(self):
         expected_output = '''
 @classmethod
@@ -1513,6 +1520,8 @@ def get_all_training_jobs(
         expires_in_seconds: Optional[int] = Unassigned(),
         space_name: Optional[Union[str, object]] = Unassigned(),
         landing_uri: Optional[str] = Unassigned(),
+        session: Optional[Session] = None,
+        region: Optional[str] = None,
     ) -> Optional["PresignedDomainUrl"]:
         """
         Create a PresignedDomainUrl resource
@@ -1565,8 +1574,9 @@ def get_all_training_jobs(
         response = client.create_presigned_domain_url(**operation_input_args)
         logger.debug(f"Response: {response}")
     
+        transformed_input = transform(operation_input_args, 'CreatePresignedDomainUrlRequest')
         transformed_response = transform(response, 'CreatePresignedDomainUrlResponse')
-        return cls(**operation_input_args, **transformed_response)
+        return cls(**transformed_input, **transformed_response)
 '''
         assert (
             self.resource_generator.generate_resource_class(

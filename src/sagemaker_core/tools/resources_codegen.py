@@ -908,13 +908,17 @@ class ResourcesCodeGen:
             )
             operation_output_shape_name = operation_metadata["output"]["shape"]
             deserialize_response = DESERIALIZE_INPUT_AND_RESPONSE_TO_CLS_TEMPLATE.format(
+                operation_input_shape=operation_input_shape_name,
                 operation_output_shape=operation_output_shape_name
             )
+            method_args = add_indent("cls,\n", 4) + create_args + "\n"
+            method_args += add_indent("session: Optional[Session] = None,\n", 4)
+            method_args += add_indent("region: Optional[str] = None,", 4)
             formatted_method = GENERIC_METHOD_TEMPLATE.format(
                 docstring=docstring,
                 decorator=decorator,
                 method_name="create",
-                method_args=add_indent("cls,\n", 4) + create_args,
+                method_args=method_args,
                 return_type=f'Optional["{resource_name}"]',
                 serialize_operation_input=serialize_operation_input,
                 initialize_client=initialize_client,
