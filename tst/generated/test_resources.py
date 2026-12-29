@@ -32,6 +32,27 @@ class ResourcesTest(unittest.TestCase):
     OPERATIONS = load_combined_operations_data()
     SHAPES = load_combined_shapes_data()
 
+    @patch.object(Base, "get_sagemaker_client")
+    def test_create_hub_content_reference(self, get_client):
+        from sagemaker_core.main.resources import HubContentReference
+
+        create = get_client.return_value.create_hub_content_reference
+        create.return_value = {"HubArn": "hub-arn", "HubContentArn": "content-arn"}
+        reference = HubContentReference.create(
+            hub_name="CompanyHub",
+            sage_maker_public_hub_content_arn="public-arn",
+            region="us-west-2",
+        )
+
+        get_client.assert_called_once_with(
+            session=None, region_name="us-west-2", service_name="sagemaker"
+        )
+        create.assert_called_once_with(
+            HubName="CompanyHub", SageMakerPublicHubContentArn="public-arn"
+        )
+        self.assertEqual(reference.hub_name, "CompanyHub")
+        self.assertEqual(reference.hub_content_arn, "content-arn")
+
     def setUp(self) -> None:
         for name, cls in inspect.getmembers(
             importlib.import_module("sagemaker_core.main.resources"), inspect.isclass

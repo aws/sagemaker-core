@@ -597,8 +597,9 @@ RETURN_ITERATOR_TEMPLATE = """
     )"""
 
 DESERIALIZE_INPUT_AND_RESPONSE_TO_CLS_TEMPLATE = """
+    transformed_input = transform(operation_input_args, '{operation_input_shape}')
     transformed_response = transform(response, '{operation_output_shape}')
-    return cls(**operation_input_args, **transformed_response)"""
+    return cls(**transformed_input, **transformed_response)"""
 
 RESOURCE_BASE_CLASS_TEMPLATE = """
 class Base(BaseModel):

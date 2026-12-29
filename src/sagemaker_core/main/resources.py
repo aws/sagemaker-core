@@ -12968,6 +12968,8 @@ class HubContentPresignedUrls(Base):
         access_config: Optional[shapes.PresignedUrlAccessConfig] = Unassigned(),
         max_results: Optional[int] = Unassigned(),
         next_token: Optional[str] = Unassigned(),
+        session: Optional[Session] = None,
+        region: Optional[str] = None,
     ) -> Optional["HubContentPresignedUrls"]:
         """
         Create a HubContentPresignedUrls resource
@@ -13022,8 +13024,9 @@ class HubContentPresignedUrls(Base):
         response = client.create_hub_content_presigned_urls(**operation_input_args)
         logger.debug(f"Response: {response}")
 
+        transformed_input = transform(operation_input_args, "CreateHubContentPresignedUrlsRequest")
         transformed_response = transform(response, "CreateHubContentPresignedUrlsResponse")
-        return cls(**operation_input_args, **transformed_response)
+        return cls(**transformed_input, **transformed_response)
 
 
 class HubContentReference(Base):
@@ -13074,6 +13077,8 @@ class HubContentReference(Base):
         hub_content_name: Optional[Union[str, object]] = Unassigned(),
         min_version: Optional[str] = Unassigned(),
         tags: Optional[List[shapes.Tag]] = Unassigned(),
+        session: Optional[Session] = None,
+        region: Optional[str] = None,
     ) -> Optional["HubContentReference"]:
         """
         Create a HubContentReference resource
@@ -13127,8 +13132,9 @@ class HubContentReference(Base):
         response = client.create_hub_content_reference(**operation_input_args)
         logger.debug(f"Response: {response}")
 
+        transformed_input = transform(operation_input_args, "CreateHubContentReferenceRequest")
         transformed_response = transform(response, "CreateHubContentReferenceResponse")
-        return cls(**operation_input_args, **transformed_response)
+        return cls(**transformed_input, **transformed_response)
 
     @Base.add_validate_call
     def update(
@@ -25210,6 +25216,8 @@ class PartnerAppPresignedUrl(Base):
         arn: str,
         expires_in_seconds: Optional[int] = Unassigned(),
         session_expiration_duration_in_seconds: Optional[int] = Unassigned(),
+        session: Optional[Session] = None,
+        region: Optional[str] = None,
     ) -> Optional["PartnerAppPresignedUrl"]:
         """
         Create a PartnerAppPresignedUrl resource
@@ -25257,8 +25265,9 @@ class PartnerAppPresignedUrl(Base):
         response = client.create_partner_app_presigned_url(**operation_input_args)
         logger.debug(f"Response: {response}")
 
+        transformed_input = transform(operation_input_args, "CreatePartnerAppPresignedUrlRequest")
         transformed_response = transform(response, "CreatePartnerAppPresignedUrlResponse")
-        return cls(**operation_input_args, **transformed_response)
+        return cls(**transformed_input, **transformed_response)
 
 
 class Pipeline(Base):
@@ -26485,6 +26494,8 @@ class PresignedDomainUrl(Base):
         expires_in_seconds: Optional[int] = Unassigned(),
         space_name: Optional[Union[str, object]] = Unassigned(),
         landing_uri: Optional[str] = Unassigned(),
+        session: Optional[Session] = None,
+        region: Optional[str] = None,
     ) -> Optional["PresignedDomainUrl"]:
         """
         Create a PresignedDomainUrl resource
@@ -26538,8 +26549,9 @@ class PresignedDomainUrl(Base):
         response = client.create_presigned_domain_url(**operation_input_args)
         logger.debug(f"Response: {response}")
 
+        transformed_input = transform(operation_input_args, "CreatePresignedDomainUrlRequest")
         transformed_response = transform(response, "CreatePresignedDomainUrlResponse")
-        return cls(**operation_input_args, **transformed_response)
+        return cls(**transformed_input, **transformed_response)
 
 
 class PresignedMlflowAppUrl(Base):
@@ -26582,6 +26594,8 @@ class PresignedMlflowAppUrl(Base):
         arn: str,
         expires_in_seconds: Optional[int] = Unassigned(),
         session_expiration_duration_in_seconds: Optional[int] = Unassigned(),
+        session: Optional[Session] = None,
+        region: Optional[str] = None,
     ) -> Optional["PresignedMlflowAppUrl"]:
         """
         Create a PresignedMlflowAppUrl resource
@@ -26629,8 +26643,9 @@ class PresignedMlflowAppUrl(Base):
         response = client.create_presigned_mlflow_app_url(**operation_input_args)
         logger.debug(f"Response: {response}")
 
+        transformed_input = transform(operation_input_args, "CreatePresignedMlflowAppUrlRequest")
         transformed_response = transform(response, "CreatePresignedMlflowAppUrlResponse")
-        return cls(**operation_input_args, **transformed_response)
+        return cls(**transformed_input, **transformed_response)
 
 
 class PresignedMlflowTrackingServerUrl(Base):
@@ -26673,6 +26688,8 @@ class PresignedMlflowTrackingServerUrl(Base):
         tracking_server_name: str,
         expires_in_seconds: Optional[int] = Unassigned(),
         session_expiration_duration_in_seconds: Optional[int] = Unassigned(),
+        session: Optional[Session] = None,
+        region: Optional[str] = None,
     ) -> Optional["PresignedMlflowTrackingServerUrl"]:
         """
         Create a PresignedMlflowTrackingServerUrl resource
@@ -26720,8 +26737,11 @@ class PresignedMlflowTrackingServerUrl(Base):
         response = client.create_presigned_mlflow_tracking_server_url(**operation_input_args)
         logger.debug(f"Response: {response}")
 
+        transformed_input = transform(
+            operation_input_args, "CreatePresignedMlflowTrackingServerUrlRequest"
+        )
         transformed_response = transform(response, "CreatePresignedMlflowTrackingServerUrlResponse")
-        return cls(**operation_input_args, **transformed_response)
+        return cls(**transformed_input, **transformed_response)
 
 
 class PresignedNotebookInstanceUrl(Base):
@@ -26761,6 +26781,8 @@ class PresignedNotebookInstanceUrl(Base):
         cls,
         notebook_instance_name: Union[str, object],
         session_expiration_duration_in_seconds: Optional[int] = Unassigned(),
+        session: Optional[Session] = None,
+        region: Optional[str] = None,
     ) -> Optional["PresignedNotebookInstanceUrl"]:
         """
         Create a PresignedNotebookInstanceUrl resource
@@ -26805,8 +26827,11 @@ class PresignedNotebookInstanceUrl(Base):
         response = client.create_presigned_notebook_instance_url(**operation_input_args)
         logger.debug(f"Response: {response}")
 
+        transformed_input = transform(
+            operation_input_args, "CreatePresignedNotebookInstanceUrlInput"
+        )
         transformed_response = transform(response, "CreatePresignedNotebookInstanceUrlOutput")
-        return cls(**operation_input_args, **transformed_response)
+        return cls(**transformed_input, **transformed_response)
 
 
 class ProcessingJob(Base):
