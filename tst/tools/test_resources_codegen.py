@@ -585,7 +585,7 @@ def wait(
                 return
 
             if timeout is not None and time.time() - start_time >= timeout:
-                raise TimeoutExceededError(resouce_type="CompilationJob", status=current_status)
+                raise TimeoutExceededError(resource_type="CompilationJob", status=current_status)
             time.sleep(poll)
 '''
         assert self.resource_generator.generate_wait_method("CompilationJob") == expected_output
@@ -665,7 +665,7 @@ def wait(
                 return
 
             if timeout is not None and time.time() - start_time >= timeout:
-                raise TimeoutExceededError(resouce_type="TrainingJob", status=current_status)
+                raise TimeoutExceededError(resource_type="TrainingJob", status=current_status)
             time.sleep(poll)
 '''
         assert self.resource_generator.generate_wait_method("TrainingJob") == expected_output
@@ -723,7 +723,7 @@ def wait_for_status(
                 raise FailedStatusError(resource_type="InferenceComponent", status=current_status, reason=self.failure_reason)
 
             if timeout is not None and time.time() - start_time >= timeout:
-                raise TimeoutExceededError(resouce_type="InferenceComponent", status=current_status)
+                raise TimeoutExceededError(resource_type="InferenceComponent", status=current_status)
             time.sleep(poll)
 '''
         assert (
@@ -781,7 +781,7 @@ def wait_for_status(
                 return
 
             if timeout is not None and time.time() - start_time >= timeout:
-                raise TimeoutExceededError(resouce_type="InferenceExperiment", status=current_status)
+                raise TimeoutExceededError(resource_type="InferenceExperiment", status=current_status)
             time.sleep(poll)
 '''
         assert (
@@ -1746,7 +1746,7 @@ def wait_for_delete(
 
 
                 if timeout is not None and time.time() - start_time >= timeout:
-                    raise TimeoutExceededError(resouce_type="Domain", status=current_status)
+                    raise TimeoutExceededError(resource_type="Domain", status=current_status)
             except botocore.exceptions.ClientError as e:
                 error_code = e.response["Error"]["Code"]
                 
@@ -1806,7 +1806,7 @@ def wait_for_delete(
 
 
                 if timeout is not None and time.time() - start_time >= timeout:
-                    raise TimeoutExceededError(resouce_type="Algorithm", status=current_status)
+                    raise TimeoutExceededError(resource_type="Algorithm", status=current_status)
             except botocore.exceptions.ClientError as e:
                 error_code = e.response["Error"]["Code"]
                 
@@ -1872,7 +1872,7 @@ def wait_for_delete(
 
 
                 if timeout is not None and time.time() - start_time >= timeout:
-                    raise TimeoutExceededError(resouce_type="App", status=current_status)
+                    raise TimeoutExceededError(resource_type="App", status=current_status)
             except botocore.exceptions.ClientError as e:
                 error_code = e.response["Error"]["Code"]
                 
