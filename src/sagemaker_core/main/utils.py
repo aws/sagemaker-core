@@ -97,7 +97,8 @@ def escape_special_rst_characters(text):
     for char in special_characters:
         # Use a regex to find the special character if preceded by a space
         pattern = rf"(?<=\s){re.escape(char)}"
-        text = re.sub(pattern, rf"\\{char}", text)
+        # Python consumes one level of escaping before Sphinx reads the docstring.
+        text = re.sub(pattern, rf"\\\\{char}", text)
 
     return text
 
