@@ -371,3 +371,8 @@ def test_serialize_method_nested_shape():
             "StringValue": "string",
         },
     }
+
+
+def test_rst_escapes_in_generated_docstrings():
+    text = escape_special_rst_characters("Values: one | two * three")
+    assert text == r"Values: one \\| two \\* three"
